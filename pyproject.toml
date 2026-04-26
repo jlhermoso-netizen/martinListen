@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "martin-listener"
+version = "0.1.0"
+description = "Offline Spanish wake-word listener that forwards commands to a local API."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "faster-whisper>=1.1.0",
+    "numpy>=1.26.0",
+    "setuptools>=68",
+    "sounddevice>=0.4.7",
+    "webrtcvad>=2.0.10",
+]
+
+[project.scripts]
+martin-listener = "martin_listener.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
